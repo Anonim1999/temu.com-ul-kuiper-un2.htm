@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Купон на доставку</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4f46e5, #22c55e);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .card {
+            background: rgba(0,0,0,0.7);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            opacity: 0.8;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            background: #22c55e;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #16a34a;
+            transform: scale(1.05);
+        }
+
+        #code {
+            margin-top: 20px;
+            font-size: 26px;
+            font-weight: bold;
+            color: #facc15;
+        }
+
+        .loading {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>🚚 Отримай купон</h1>
+        <p>Натисни кнопку, щоб отримати купон на безкоштовну доставку</p>
+
+        <button onclick="getCoupon()">🎁 Отримати купон</button>
+
+        <div class="loading" id="loading"></div>
+        <div id="code"></div>
+    </div>
+
+    <audio id="audio">
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function getCoupon() {
+            let loading = document.getElementById("loading");
+            let codeBox = document.getElementById("code");
+
+            codeBox.innerText = "";
+            loading.innerText = "⏳ Генеруємо купон...";
+
+            setTimeout(() => {
+                let code = "FREE-" + Math.floor(1000 + Math.random() * 9000);
+                loading.innerText = "";
+                codeBox.innerText = code;
+
+                document.getElementById("audio").play();
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>
